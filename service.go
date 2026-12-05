@@ -42,6 +42,10 @@ func (s *Services) builtIn() map[string]Service {
 	return map[string]Service{
 		MaxMindDatabaseService: NewMaxMindDatabase(s.MaxMindDatabase),
 		MaxMindAPIService:      NewMaxMindAPI(s.MaxMindAPI),
+		IPApiService:           NewIPApi(s.IPApi),
+		IPGeoLocationService:   NewIPGeoLocation(s.IPGeoLocation),
+		IPDataService:          NewIPData(s.IPData),
+		IPFinderService:        NewIPFinder(s.IPFinder),
 	}
 }
 
