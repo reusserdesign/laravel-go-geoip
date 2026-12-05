@@ -41,6 +41,7 @@ var ErrAddressNotFound = errors.New("geoip: the address is not in the database")
 func (s *Services) builtIn() map[string]Service {
 	return map[string]Service{
 		MaxMindDatabaseService: NewMaxMindDatabase(s.MaxMindDatabase),
+		MaxMindAPIService:      NewMaxMindAPI(s.MaxMindAPI),
 	}
 }
 
