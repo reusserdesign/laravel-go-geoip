@@ -58,7 +58,8 @@ func Locate(ctx context.Context, ip string) (*Location, error) {
 	return From(ctx).Location(ctx, ip)
 }
 
-// Register installs the package and its service. It refuses to start when GEOIP_SERVICE names no
+// Register installs the package: its service, and the geoip:update and
+// geoip:clear commands. It refuses to start when GEOIP_SERVICE names no
 // service.
 func (g *GeoIP) Register(app *laravel.Registrar) error {
 	cfg := configFromEnv(app.Env(), app.Config().App.StoragePath())
@@ -89,6 +90,7 @@ func (g *GeoIP) Register(app *laravel.Registrar) error {
 	}
 
 	app.Services(g)
+	app.Commands(&Update{geoip: g}, &Clear{geoip: g})
 
 	return nil
 }
